@@ -1,0 +1,31 @@
+{
+  "name": "@retail/business-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./web": "./src/web.tsx",
+    "./cake-builder": "./src/cake-builder.tsx",
+    "./cake-builder.css": "./src/cake-builder.css"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@retail/validation": "workspace:*",
+    "@retail/types": "workspace:*",
+    "@tanstack/react-query": "5.104.5",
+    "@retail/api-client": "workspace:*",
+    "@retail/theme": "workspace:*",
+    "@retail/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "react": "19.3.0"
+  },
+  "peerDependencies": {
+    "react": ">=19.3.0 <20"
+  }
+}

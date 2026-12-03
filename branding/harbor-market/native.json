@@ -1,0 +1,8 @@
+{
+  "name": "Harbor Market Demo",
+  "slug": "harbor-market",
+  "ios_bundle_identifier": "com.example.harbormarket",
+  "android_package": "com.example.harbormarket",
+  "icon": null,
+  "splash": null
+}

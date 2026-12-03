@@ -1,0 +1,36 @@
+{
+  "generator": "OpenAI built-in image_gen",
+  "date": "2026-12-02",
+  "notice": "Original generated illustrative photography based on the user reference. Not verified product photographs.",
+  "processing": "Original PNG files copied unchanged; photo cards use validated percentage framing in CSS.",
+  "assets": [
+    {
+      "file": "cake-builder-hero.png",
+      "prompt": "Wide landscape bakery photograph, a round cream birthday cake on a gold board with dark chocolate drip, strawberries, blackberries, chocolate curls and a small dark chocolate plaque reading Happy Birthday in gold. Warm softly blurred cream bakery interior, cake on the right two thirds, plenty of pale cream negative space on the left. No other text, no logos. Photorealistic premium patisserie photography, similar to a Pakistani bakery website hero.",
+      "width": 1752,
+      "height": 897,
+      "sha256": "f75b7b621d4ae3a5887cd5cad57010dd588c6640edbcf87877f4bc8281938911"
+    },
+    {
+      "file": "cake-flavours.png",
+      "prompt": "A precise 3 by 2 grid contact sheet, six individual square bakery product photographs, each isolated on an identical warm ivory background and fully contained in its own equal size tile, no borders, no text, no labels. Reading order: vanilla layered cake slice with vanilla flower; chocolate fudge layer cake slice; red velvet layer cake slice with white cream and strawberry; Lotus Biscoff caramel layer cake slice with biscuit; strawberry pink layer cake slice; Black Forest chocolate layer cake slice with whipped cream and cherries. Premium photorealistic patisserie photography for cake option thumbnails. Each cake is centered in its tile, generous ivory margins. Perfect equal 3-column 2-row square grid.",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c54bd386c3063d952cebd219edea603ac8fb170efcb2bc97d3191da0b0a871eb"
+    },
+    {
+      "file": "cake-shapes.png",
+      "prompt": "A precise three-column single-row contact sheet of photorealistic cakes on identical warm ivory backgrounds. First tile: round cream cake with chocolate drip and strawberries. Second tile: heart shaped pink cake with chocolate shavings and strawberry. Third tile: square chocolate cake with cream rosettes and chocolate curls. Each cake entirely contained and centered inside its own equal square tile. No words, no logos, no grid lines. Premium bakery product photography.",
+      "width": 2172,
+      "height": 724,
+      "sha256": "00b5ced11d21bf147f9bebdf3a3115e5c694cc418c82fc18906e96cd57c230e6"
+    },
+    {
+      "file": "cake-toppings.png",
+      "prompt": "A precise five-column single-row contact sheet of five photorealistic cake decoration products on identical warm ivory backgrounds, each entirely contained and centered in its own equal square tile with generous margins. Reading order: fresh strawberries and blueberries with a mint leaf; glossy chocolate dripping over a small white cake; a golden Happy Birthday cake topper; a small neat pile of rainbow sprinkles; three pink edible frosting roses with green leaves. No labels, no logos, no grid lines. Premium bakery product photography.",
+      "width": 2172,
+      "height": 724,
+      "sha256": "e541b51dc046a493ad55139943c0bd27e32e16bd988d0661fe0a108e798bbb92"
+    }
+  ]
+}

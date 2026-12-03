@@ -1,0 +1,28 @@
+{
+  "cakes": [
+    {"name": "Chocolate cakes", "slug": "chocolate-cakes", "match": ["chocolate", "black forest"], "expiry_days": [3, 7]},
+    {"name": "Fruit cakes", "slug": "fruit-cakes", "match": ["pineapple"], "expiry_days": [3, 6]},
+    {"name": "Celebration cakes", "slug": "celebration-cakes", "match": ["birthday", "vanilla"], "expiry_days": [3, 7]}
+  ],
+  "bakery-items": [
+    {"name": "Breads", "slug": "breads", "match": ["bread"], "expiry_days": [3, 7]},
+    {"name": "Pastries and donuts", "slug": "pastries-and-donuts", "match": ["croissant", "donut"], "expiry_days": [2, 5]},
+    {"name": "Savoury bakery", "slug": "savoury-bakery", "match": ["patties", "rolls", "samosas"], "expiry_days": [2, 5]},
+    {"name": "Rusks and tea cakes", "slug": "rusks-and-tea-cakes", "match": ["rusk", "tea cake"], "expiry_days": [7, 21]}
+  ],
+  "biscuits-and-snacks": [
+    {"name": "Biscuits and cookies", "slug": "biscuits-and-cookies", "match": ["biscuit", "cookies"], "expiry_days": [30, 90]},
+    {"name": "Savoury snacks", "slug": "savoury-snacks", "match": ["chips", "nimco"], "expiry_days": [30, 120]}
+  ],
+  "beverages": [
+    {"name": "Water", "slug": "water", "match": ["water"], "expiry_days": [90, 365]},
+    {"name": "Milk", "slug": "milk", "match": ["milk"], "expiry_days": [5, 14]},
+    {"name": "Juices", "slug": "juices", "match": ["juice"], "expiry_days": [30, 180]}
+  ],
+  "general-grocery": [
+    {"name": "Rice and flour", "slug": "rice-and-flour", "match": ["rice", "flour"], "expiry_days": [90, 270]},
+    {"name": "Eggs", "slug": "eggs", "match": ["eggs"], "expiry_days": [10, 21]},
+    {"name": "Sugar", "slug": "sugar", "match": ["sugar"], "expiry_days": [180, 365]},
+    {"name": "Cooking oils", "slug": "cooking-oils", "match": ["oil"], "expiry_days": [90, 365]}
+  ]
+}

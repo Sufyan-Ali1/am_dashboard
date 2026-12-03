@@ -1,0 +1,50 @@
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+!**/.env.example
+.venv/
+.venv-*/
+# Dependencies, generated build output and caches
+node_modules/
+.next/
+.expo/
+dist/
+build/
+.turbo/
+coverage/
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+# Local data and test artifacts
+*.db
+*.sqlite*
+.data/
+uploads/
+media/
+playwright-report/
+test-results/
+.DS_Store
+*.log
+
+# Writable tool caches used by local verification
+.cache/
+
+!docs/evidence/*.log
+
+# Isolated dashboard smoke builds and private browser artifacts
+.next-smoke*/
+*.tsbuildinfo
+.auth/
+
+# Isolated local storefront builds
+apps/website/.next-*/
+
+!.env.production.example
+
+# Isolated Next verification output
+.next-*/

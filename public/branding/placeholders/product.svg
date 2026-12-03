@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-labelledby="title description">
+  <title id="title">Demonstration product placeholder</title>
+  <desc id="description">Neutral package illustration. This is not a photograph of a business product.</desc>
+  <rect width="480" height="360" rx="20" fill="#F5F5F4"/>
+  <g fill="none" stroke="#57534E" stroke-width="5" stroke-linejoin="round">
+    <path d="m170 125 70-35 70 35v110l-70 35-70-35Z"/>
+    <path d="m170 125 70 35 70-35M240 160v110M205 108l70 35"/>
+  </g>
+  <text x="240" y="318" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#57534E">FICTIONAL DEMO PRODUCT</text>
+</svg>

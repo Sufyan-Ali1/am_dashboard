@@ -1,0 +1,21 @@
+{
+  "name": "@retail/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@retail/validation": "workspace:*",
+    "@retail/types": "workspace:*"
+  },
+  "devDependencies": {
+    "@retail/theme": "workspace:*",
+    "@retail/utils": "workspace:*"
+  }
+}

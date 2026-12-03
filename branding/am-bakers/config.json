@@ -1,0 +1,336 @@
+{
+  "identity": {
+    "name": "Achhay Mian Bakers",
+    "display_name": "AM Bakers",
+    "slug": "am-bakers",
+    "business_type": "Bakery and General Store",
+    "logo_url": "/branding/am-bakers/logo_am_bakers.jpg",
+    "favicon_url": "/branding/am-bakers/favicon-transparent.png",
+    "tagline": null,
+    "description": "Demonstration online catalogue. Sample products and prices are fictional.",
+    "address": "Sanghar, Sindh, Pakistan",
+    "phone": null,
+    "email": null,
+    "whatsapp_url": null,
+    "social_links": {},
+    "website_url": null,
+    "currency": "PKR",
+    "locale": "en-PK",
+    "timezone": "Asia/Karachi",
+    "seo": {
+      "title": "AM Bakers",
+      "description": "Demonstration online catalogue"
+    },
+    "currency_minor_unit_exponent": 2
+  },
+  "theme": {
+    "primary": "#B30000",
+    "primary_dark": "#790000",
+    "secondary": "#D4AF37",
+    "background": "#FFFBF5",
+    "surface": "#FFFFFF",
+    "text_primary": "#1C1917",
+    "text_secondary": "#57534E",
+    "silver_accent": "#C0C0C0",
+    "border": "#E7E5E4",
+    "button_text": "#FFFFFF",
+    "button_hover": "#790000",
+    "button_disabled": "#57534E",
+    "font_family": "system-ui",
+    "border_radius": 12,
+    "spacing_unit": 4
+  },
+  "content": {
+    "banners": [],
+    "sections": []
+  },
+  "settings": {
+    "demonstration": true,
+    "opening_hours": {},
+    "delivery_available": true,
+    "pickup_available": true,
+    "minimum_order_minor": 0,
+    "accepted_payment_methods": [
+      "cash_on_delivery",
+      "pay_at_pickup",
+      "simulated_advance"
+    ],
+    "accepting_orders": true,
+    "registration_enabled": true,
+    "booking_lead_hours": 48
+  },
+  "features": {
+    "expiry_tracking": false,
+    "custom_cake_booking": true,
+    "home_delivery": true,
+    "store_pickup": true,
+    "customer_accounts": true,
+    "live_order_tracking": true,
+    "order_notifications": true,
+    "online_payments": false,
+    "special_deals": false,
+    "discount_coupons": false,
+    "loyalty_programme": false,
+    "pos_integration": false
+  },
+  "cake_pricing": {
+    "enabled": true,
+    "hero_image_url": "/branding/am-bakers/cake-builder-hero.png",
+    "sizes": [
+      {
+        "id": "one-pound",
+        "name": "1 Pound",
+        "price_minor": 320000,
+        "active": true,
+        "description": "Serves 6–8",
+        "image_url": null,
+        "image_crop": null
+      },
+      {
+        "id": "two-pounds",
+        "name": "2 Pounds",
+        "price_minor": 560000,
+        "active": true,
+        "description": "Serves 10–15",
+        "image_url": null,
+        "image_crop": null
+      },
+      {
+        "id": "three-pounds",
+        "name": "3 Pounds",
+        "price_minor": 780000,
+        "active": true,
+        "description": "Serves 16–20",
+        "image_url": null,
+        "image_crop": null
+      },
+      {
+        "id": "four-pounds",
+        "name": "4 Pounds",
+        "price_minor": 980000,
+        "active": true,
+        "description": "Serves 21–30",
+        "image_url": null,
+        "image_crop": null
+      }
+    ],
+    "flavours": [
+      {
+        "id": "vanilla",
+        "name": "Vanilla",
+        "price_minor": 50000,
+        "active": true,
+        "description": "",
+        "image_url": "/branding/am-bakers/cake-flavours.png",
+        "image_crop": [
+          0.0,
+          0,
+          33.333333333333336,
+          50
+        ]
+      },
+      {
+        "id": "chocolate",
+        "name": "Chocolate",
+        "price_minor": 60000,
+        "active": true,
+        "description": "",
+        "image_url": "/branding/am-bakers/cake-flavours.png",
+        "image_crop": [
+          33.333333333333336,
+          0,
+          33.333333333333336,
+          50
+        ]
+      },
+      {
+        "id": "red-velvet",
+        "name": "Red Velvet",
+        "price_minor": 70000,
+        "active": true,
+        "description": "",
+        "image_url": "/branding/am-bakers/cake-flavours.png",
+        "image_crop": [
+          66.66666666666667,
+          0,
+          33.333333333333336,
+          50
+        ]
+      },
+      {
+        "id": "lotus-biscoff",
+        "name": "Lotus Biscoff",
+        "price_minor": 75000,
+        "active": true,
+        "description": "",
+        "image_url": "/branding/am-bakers/cake-flavours.png",
+        "image_crop": [
+          0.0,
+          50,
+          33.333333333333336,
+          50
+        ]
+      },
+      {
+        "id": "strawberry",
+        "name": "Strawberry",
+        "price_minor": 65000,
+        "active": true,
+        "description": "",
+        "image_url": "/branding/am-bakers/cake-flavours.png",
+        "image_crop": [
+          33.333333333333336,
+          50,
+          33.333333333333336,
+          50
+        ]
+      },
+      {
+        "id": "black-forest",
+        "name": "Black Forest",
+        "price_minor": 70000,
+        "active": true,
+        "description": "",
+        "image_url": "/branding/am-bakers/cake-flavours.png",
+        "image_crop": [
+          66.66666666666667,
+          50,
+          33.333333333333336,
+          50
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "shape",
+        "name": "Shape",
+        "selection": "single",
+        "required": true,
+        "active": true,
+        "options": [
+          {
+            "id": "round",
+            "name": "Round",
+            "price_minor": 0,
+            "active": true,
+            "description": "Most popular",
+            "image_url": "/branding/am-bakers/cake-shapes.png",
+            "image_crop": [
+              0.0,
+              0,
+              33.333333333333336,
+              100
+            ]
+          },
+          {
+            "id": "heart",
+            "name": "Heart",
+            "price_minor": 30000,
+            "active": true,
+            "description": "",
+            "image_url": "/branding/am-bakers/cake-shapes.png",
+            "image_crop": [
+              33.333333333333336,
+              0,
+              33.333333333333336,
+              100
+            ]
+          },
+          {
+            "id": "square",
+            "name": "Square",
+            "price_minor": 35000,
+            "active": true,
+            "description": "",
+            "image_url": "/branding/am-bakers/cake-shapes.png",
+            "image_crop": [
+              66.66666666666667,
+              0,
+              33.333333333333336,
+              100
+            ]
+          }
+        ]
+      },
+      {
+        "id": "toppings",
+        "name": "Toppings & decorations",
+        "selection": "multiple",
+        "required": false,
+        "active": true,
+        "options": [
+          {
+            "id": "fresh-fruit",
+            "name": "Fresh Fruit",
+            "price_minor": 50000,
+            "active": true,
+            "description": "",
+            "image_url": "/branding/am-bakers/cake-toppings.png",
+            "image_crop": [
+              0,
+              0,
+              20,
+              100
+            ]
+          },
+          {
+            "id": "chocolate-drip",
+            "name": "Chocolate Drip",
+            "price_minor": 60000,
+            "active": true,
+            "description": "",
+            "image_url": "/branding/am-bakers/cake-toppings.png",
+            "image_crop": [
+              20,
+              0,
+              20,
+              100
+            ]
+          },
+          {
+            "id": "custom-topper",
+            "name": "Custom Topper",
+            "price_minor": 35000,
+            "active": true,
+            "description": "",
+            "image_url": "/branding/am-bakers/cake-toppings.png",
+            "image_crop": [
+              40,
+              0,
+              20,
+              100
+            ]
+          },
+          {
+            "id": "sprinkles",
+            "name": "Sprinkles",
+            "price_minor": 25000,
+            "active": true,
+            "description": "",
+            "image_url": "/branding/am-bakers/cake-toppings.png",
+            "image_crop": [
+              60,
+              0,
+              20,
+              100
+            ]
+          },
+          {
+            "id": "flowers",
+            "name": "Flowers",
+            "price_minor": 80000,
+            "active": true,
+            "description": "",
+            "image_url": "/branding/am-bakers/cake-toppings.png",
+            "image_crop": [
+              80,
+              0,
+              20,
+              100
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

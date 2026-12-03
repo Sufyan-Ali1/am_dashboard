@@ -1,0 +1,8 @@
+{
+  "name": "AM Bakers",
+  "slug": "am-bakers",
+  "ios_bundle_identifier": "com.example.ambakers",
+  "android_package": "com.example.ambakers",
+  "icon": "../../branding/am-bakers/icon.png",
+  "splash": "../../branding/am-bakers/icon.png"
+}

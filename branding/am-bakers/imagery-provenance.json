@@ -1,0 +1,180 @@
+{
+  "generator": "OpenAI built-in image_gen",
+  "use_case": "product-mockup",
+  "generated_date": "2026-11-30",
+  "notice": "Original generated illustrative photographs; not verified AM Bakers product photography. No logos or text generated. Original business logo preserved.",
+  "processing": "Pillow Lanczos proportional resize and WebP quality 83 method 6 compression only. Alpha preserved on component layers. No painting, background removal or compositing.",
+  "prompt_note": "Concise prompt summaries, not verbatim source prompts. Common direction: soft daylight, white studio, photorealistic strawberry vanilla celebration cake and matching isolated components.",
+  "assets": [
+    {
+      "file": "cake-poster.webp",
+      "source": "exec-ca6fbd48-0ee8-40a8-9df5-8289f4aa245f.png",
+      "width": 1200,
+      "height": 800,
+      "bytes": 63440,
+      "sha256": "540738dac79b452e03b4eb70f46f6f289438ed581b8ac2fee5f0e6e39447ce2f",
+      "alpha": false,
+      "prompt_summary": "Strawberry vanilla celebration cake on a ceramic stand; soft daylight, white studio, photorealistic product photograph."
+    },
+    {
+      "file": "bakery.webp",
+      "source": "exec-d616a262-1498-4dfa-9a89-5cc04b516ad6.png",
+      "width": 1200,
+      "height": 800,
+      "bytes": 120226,
+      "sha256": "9595ce3fa8b6b76cb2b8ccf10c4e14531a84ffeaba4ac2029e1989df28d5818f",
+      "alpha": false,
+      "prompt_summary": "Croissants, sourdough and a cream pastry; white studio, soft daylight, photorealistic bakery product photograph."
+    },
+    {
+      "file": "cake-sponge.webp",
+      "source": "exec-ced99862-7bca-4aae-a013-2682802e3456.png",
+      "width": 960,
+      "height": 640,
+      "bytes": 88622,
+      "sha256": "ee623a332605ea5855a91d590e5c9697748aea469191166daabc7b5489c25c08",
+      "alpha": true,
+      "prompt_summary": "Vanilla sponge cake component on a white cake stand, matching celebration-cake direction; isolated transparent background."
+    },
+    {
+      "file": "cake-cream.webp",
+      "source": "exec-83ff68d3-c1c5-4729-82d0-d10516867008.png",
+      "width": 960,
+      "height": 640,
+      "bytes": 55298,
+      "sha256": "a414cfcf9f7aeed1efe7e13ca0cbfa8596a4722c168a70b631435f1456f6fa7e",
+      "alpha": true,
+      "prompt_summary": "Fresh cream filling component, matching celebration-cake direction; isolated transparent background."
+    },
+    {
+      "file": "cake-icing.webp",
+      "source": "exec-e8cbdd18-9ed1-4752-9f25-a73a2b0c0f41.png",
+      "width": 960,
+      "height": 640,
+      "bytes": 30004,
+      "sha256": "cb614d29e8afc9bd570ee8e4f56d7bd56a8b0d39ca776d2d55123a75255283e3",
+      "alpha": true,
+      "prompt_summary": "White iced cake component, matching celebration-cake direction; isolated transparent background."
+    },
+    {
+      "file": "cake-decoration.webp",
+      "source": "exec-cda45b71-1073-4e75-9aab-1cf5f55f3f52.png",
+      "width": 960,
+      "height": 640,
+      "bytes": 82610,
+      "sha256": "107fe34bb657e8945b17a54f2c40e653da62ecb1f238877343cec98e0c139073",
+      "alpha": true,
+      "prompt_summary": "Strawberry and cream decoration component, matching celebration-cake direction; isolated transparent background."
+    },
+    {
+      "file": "home-cake-cutout.png",
+      "source": "exec-785ff19c-076c-4ea3-a627-e639982eb095.png",
+      "generator": "OpenAI built-in image_gen",
+      "generated_date": "2026-12-01",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1787378,
+      "sha256": "2254ab6fedde6a0f3d387d23cc7bd19b9bcb1968ee172f9d6763e2f661aae231",
+      "alpha": true,
+      "processing": "Original PNG copied without image edits; generated transparency preserved.",
+      "prompt_summary": "Isolated chocolate layer cake with ganache, vanilla rosettes, strawberries, chocolate shards and gold accents on an ivory porcelain stand; warm studio lighting, true transparent background. Illustrative homepage fallback and booking banner."
+    },
+    {
+      "file": "hero-real-plate.webp",
+      "source": "exec-5b236c75-a8eb-40ae-a4ad-6ef7424ffa09.png",
+      "generator": "OpenAI built-in image_gen",
+      "generated_date": "2026-12-02",
+      "alpha": true,
+      "bytes": 98296,
+      "sha256": "fbedfc825bb2b231ffe06047af26eb5c227f51dcade9e4f642cd8d6e7956d2d9",
+      "processing": "WebP encoding at quality 92 / alpha quality 100 using existing Sharp encoder. No compositing, painting or content edits. Original generated PNG retained in ignored local .data/hero-photo-originals/.",
+      "prompt_summary": "Matching photorealistic chocolate cake plate; reference camera, natural food microtexture and warm photographic lighting."
+    },
+    {
+      "file": "hero-real-sponge.webp",
+      "source": "exec-71c0e01c-9697-4b17-ad19-f976de0b131d.png",
+      "generator": "OpenAI built-in image_gen",
+      "generated_date": "2026-12-02",
+      "alpha": true,
+      "bytes": 365892,
+      "sha256": "46219e40adb30bf67a48668825b58f9e9469e2c58d4c30d5800c019c46792882",
+      "processing": "WebP encoding at quality 92 / alpha quality 100 using existing Sharp encoder. No compositing, painting or content edits. Original generated PNG retained in ignored local .data/hero-photo-originals/.",
+      "prompt_summary": "Matching photorealistic chocolate cake sponge; reference camera, natural food microtexture and warm photographic lighting."
+    },
+    {
+      "file": "hero-real-ganache.webp",
+      "source": "exec-88102a06-77b4-4db4-bb02-473215964409.png",
+      "generator": "OpenAI built-in image_gen",
+      "generated_date": "2026-12-02",
+      "alpha": true,
+      "bytes": 289952,
+      "sha256": "08a3c4001e7e0a9d3cd6df70fbd29e2431efca6b55697d45f2e8bc1e677ca2ac",
+      "processing": "WebP encoding at quality 92 / alpha quality 100 using existing Sharp encoder. No compositing, painting or content edits. Original generated PNG retained in ignored local .data/hero-photo-originals/.",
+      "prompt_summary": "Matching photorealistic chocolate cake ganache; reference camera, natural food microtexture and warm photographic lighting."
+    },
+    {
+      "file": "hero-real-toppings.webp",
+      "source": "exec-55918b9a-6baf-427a-8c63-cc9b730b6bd6.png",
+      "generator": "OpenAI built-in image_gen",
+      "generated_date": "2026-12-02",
+      "alpha": true,
+      "bytes": 299196,
+      "sha256": "39861593cfa9e29ffd0383153f0055a0014f49e904a8ae4fa1345e36a96d8453",
+      "processing": "WebP encoding at quality 92 / alpha quality 100 using existing Sharp encoder. No compositing, painting or content edits. Original generated PNG retained in ignored local .data/hero-photo-originals/.",
+      "prompt_summary": "Matching photorealistic chocolate cake toppings; reference camera, natural food microtexture and warm photographic lighting."
+    },
+    {
+      "file": "hero-real-background.webp",
+      "source": "exec-32f5e23a-3576-4a44-b9be-cdc694cdb053.png",
+      "generator": "OpenAI built-in image_gen",
+      "generated_date": "2026-12-02",
+      "alpha": false,
+      "bytes": 79228,
+      "sha256": "785e4d8771f3989d6434e5dd50299f631a452fa45438eab6136e6709f51606da",
+      "processing": "WebP encoding at quality 92 / alpha quality 100 using existing Sharp encoder. No compositing, painting or content edits. Original generated PNG retained in ignored local .data/hero-photo-originals/.",
+      "prompt_summary": "Deep burgundy studio backdrop with velvet draping, dark walnut tabletop and strawberries at lower right; clean left-side space for white text. No cake or text."
+    },
+    {
+      "file": "hero-reference-static.webp",
+      "source": "exec-fd557a21-38e6-45d4-9f2b-d4805b38d2f5.png",
+      "reference": "User-provided homepage screenshot, hero artwork",
+      "generator": "OpenAI built-in image_gen edit",
+      "generated_date": "2026-12-02",
+      "width": 2048,
+      "height": 768,
+      "bytes": 201206,
+      "sha256": "7159861ae143a738cfd8ba28fa63b7d86e9c74c6a35365ab7c2408825feff29d",
+      "alpha": false,
+      "processing": "WebP encoding at quality 94 using the existing Sharp encoder; original PNG retained in ignored .data/static-hero-original/.",
+      "prompt_summary": "Extract and clean the reference hero photograph: burgundy background, chocolate cake and floating sponge/cream/strawberries on the right; remove website UI, text and buttons while retaining the photographic composition."
+    },
+    {
+      "file": "bakery-reference-banner.webp",
+      "source": "exec-979be758-7de4-4f35-81ca-1f24f852650a.png",
+      "reference": "User-provided Fresh Bakery and Everyday Essentials screenshot",
+      "generator": "OpenAI built-in image_gen edit",
+      "generated_date": "2026-12-02",
+      "width": 2172,
+      "height": 724,
+      "bytes": 377340,
+      "sha256": "ff67029c1d255c18084868ae4b1fd807742584a2f0563bbf7a68a9de2b0c215a",
+      "alpha": false,
+      "processing": "WebP encoding at quality 94 with existing Sharp encoder; original PNG in ignored .data/bakery-reference-original/.",
+      "prompt_summary": "Extract the bakery banner photograph, preserving the warm beige/cream background, croissants, seeded loaf, white bread, cookies and muffin; remove text, button and all grocery cards below."
+    },
+    {
+      "file": "favicon-transparent.png",
+      "source": "exec-9b528921-2ff1-4e56-bb1d-1ec8664646f3.png",
+      "generator": "OpenAI built-in image_gen",
+      "generated_date": "2026-12-02",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1824169,
+      "sha256": "2648c846a0fc072b3b69c9c722149bbe53e722569f1811351aa4ae98f9b69036",
+      "alpha": true,
+      "processing": "Generated PNG copied without edits; transparency preserved.",
+      "prompt_summary": "Remove the exterior white background from the existing circular logo, preserving its red interior, metallic rim, gold letters and original wording for website favicon use."
+    }
+  ],
+  "hero_total_bytes": 319974
+}

@@ -1,0 +1,74 @@
+{
+  "identity": {
+    "name": "Harbor Market Demonstration",
+    "display_name": "Harbor Market",
+    "slug": "harbor-market",
+    "business_type": "General Grocery Store",
+    "logo_url": null,
+    "favicon_url": null,
+    "tagline": null,
+    "description": "Demonstration online catalogue. Sample products and prices are fictional.",
+    "address": "Fictional demonstration location",
+    "phone": null,
+    "email": null,
+    "whatsapp_url": null,
+    "social_links": {},
+    "website_url": null,
+    "currency": "USD",
+    "locale": "en-US",
+    "timezone": "UTC",
+    "seo": {
+      "title": "Harbor Market Demonstration",
+      "description": "Fictional isolated white-label example"
+    },
+    "currency_minor_unit_exponent": 2
+  },
+  "theme": {
+    "primary": "#155E75",
+    "primary_dark": "#164E63",
+    "secondary": "#64748B",
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "text_primary": "#1C1917",
+    "text_secondary": "#57534E",
+    "silver_accent": "#C0C0C0",
+    "border": "#E7E5E4",
+    "button_text": "#FFFFFF",
+    "button_hover": "#164E63",
+    "button_disabled": "#57534E",
+    "font_family": "system-ui",
+    "border_radius": 12,
+    "spacing_unit": 4
+  },
+  "content": {
+    "banners": [],
+    "sections": []
+  },
+  "settings": {
+    "demonstration": true,
+    "opening_hours": {},
+    "delivery_available": false,
+    "pickup_available": true,
+    "minimum_order_minor": 0,
+    "accepted_payment_methods": [
+      "pay_at_pickup"
+    ],
+    "accepting_orders": true,
+    "registration_enabled": true,
+    "booking_lead_hours": 48
+  },
+  "features": {
+    "expiry_tracking": false,
+    "custom_cake_booking": false,
+    "home_delivery": false,
+    "store_pickup": true,
+    "customer_accounts": true,
+    "live_order_tracking": false,
+    "order_notifications": true,
+    "online_payments": false,
+    "special_deals": false,
+    "discount_coupons": false,
+    "loyalty_programme": false,
+    "pos_integration": false
+  }
+}

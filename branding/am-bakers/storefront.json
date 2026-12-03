@@ -1,0 +1,85 @@
+{
+  "profile": "am-bakers",
+  "content": {
+    "banners": [
+      {
+        "title": "Fresh Bakery, Premium Cakes\n& Everyday Essentials",
+        "description": "From delightful cakes and fresh bakes to daily groceries \u2014 everything you need, in one place.",
+        "image_url": null,
+        "link_url": "/shop",
+        "visible": true,
+        "presentation": "static",
+        "animation_enabled": false,
+        "poster_url": null,
+        "layers": [],
+        "primary_cta": {
+          "label": "Shop Now",
+          "url": "/shop"
+        },
+        "secondary_cta": {
+          "label": "Customize Your Cake",
+          "url": "/cakes"
+        },
+        "visual_url": "/branding/am-bakers/hero-reference-static.webp"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Shop by category",
+        "body": "A little something for every day.",
+        "kind": "categories"
+      },
+      {
+        "title": "Customer favourites",
+        "body": "A selection of favourites from our shelves to yours.",
+        "kind": "featured"
+      },
+      {
+        "title": "Fresh Bakery",
+        "body": "Warm, fresh and delicious bakes made daily at AM Bakers.",
+        "kind": "visual",
+        "visual": {
+          "title": "Fresh bakery collection",
+          "description": "Illustrative bakery photography",
+          "image_url": "/branding/am-bakers/bakery-reference-banner.webp",
+          "visual_url": "/branding/am-bakers/bakery-reference-banner.webp",
+          "poster_url": "/branding/am-bakers/bakery-reference-banner.webp",
+          "presentation": "static",
+          "animation_enabled": false,
+          "layers": [],
+          "primary_cta": {
+            "label": "Shop Bakery Items",
+            "url": "/shop"
+          }
+        }
+      },
+      {
+        "title": "Custom cake booking",
+        "body": "A cake for your celebration, designed just the way you imagine it. Choose your flavour, size and personal touches.",
+        "kind": "cake",
+        "visual": {
+          "title": "Celebration cake",
+          "image_url": "/branding/am-bakers/home-cake-cutout.png",
+          "primary_cta": {
+            "label": "Request a cake",
+            "url": "/cakes"
+          }
+        }
+      },
+      {
+        "title": "Your neighbourhood bakery & everyday store",
+        "body": "From a cake for your next celebration to the essentials on your shopping list, discover the AM Bakers collection online. Browse, choose and let our team take care of your order.",
+        "kind": "introduction"
+      },
+      {
+        "title": "Choose how to enjoy it",
+        "body": "Select an enabled pickup or delivery option at checkout. Every order is subject to staff availability confirmation. Demonstration advance payments are simulated.",
+        "kind": "fulfilment"
+      }
+    ]
+  },
+  "demonstration_images": {
+    "cakes": "/branding/am-bakers/cake-poster.webp",
+    "bakery-items": "/branding/am-bakers/bakery.webp"
+  }
+}
