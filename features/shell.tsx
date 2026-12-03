@@ -556,6 +556,12 @@ function App({
                   <Notifications
                     ordersEnabled={can("orders.manage")}
                     onOrders={() => navigate("Orders")}
+                    bookingsEnabled={
+                      Boolean(data?.features.custom_cake_booking) &&
+                      can("bookings.manage")
+                    }
+                    onBookings={() => navigate("Custom Cake Bookings")}
+                    onBooking={openBooking}
                   />
                 )}
                 <button

@@ -45,6 +45,7 @@ export interface components {
   "ConfigResponse": { "cake_pricing"?: components["CakePricing"]; "identity": components["Identity"]; "theme": components["Theme"]; "features": components["Features"]; "settings": components["Settings"]; "content": components["Content"]; "version": number; };
   "Content": { "banners"?: Array<components["Banner"]>; "sections"?: Array<components["Section"]>; };
   "CustomerBookingDetails": { "confirmation"?: (components["CakeConfirmation"] | null); "selection"?: (components["CakeSelection"] | null); "estimate"?: (components["CakeEstimate"] | null); "quotation"?: (components["CakeQuotation"] | null); "customer_name": string; "customer_phone": string; "flavour": string; "weight": string; "design": string; "fulfilment": "pickup" | "delivery"; "message"?: string; "instructions"?: string; "address_id"?: (string | null); "delivery_area_id"?: (string | null); "reference_media_ids"?: Array<string>; };
+  "CustomerCakeSummary": { "total_bookings": number; "pending_quotations": number; };
   "CustomerOrderPage": { "items": Array<components["OrderResponse"]>; "total": number; "page": number; "page_size": number; };
   "CustomerSummary": { "is_guest"?: boolean; "phone"?: (string | null); "id": string; "name": string; "email": string; };
   "DeliveryAreaResponse": { "id": string; "created_at": string; "name": string; "charge_minor": number; "active": boolean; };

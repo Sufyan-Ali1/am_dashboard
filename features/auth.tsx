@@ -2,7 +2,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { api, message } from "./common";
+import { api, message, type Page, type Booking } from "./common";
 import { Icon } from "./icons";
 
 export function Login({
@@ -80,9 +80,15 @@ export function Login({
 export function Notifications({
   ordersEnabled,
   onOrders,
+  bookingsEnabled,
+  onBookings,
+  onBooking,
 }: {
   ordersEnabled: boolean;
   onOrders: () => void;
+  bookingsEnabled: boolean;
+  onBookings: () => void;
+  onBooking: (id: string) => void;
 }) {
   const id = useId();
   const [error, setError] = useState("");
@@ -95,7 +101,7 @@ export function Notifications({
           id: string;
           read: boolean;
           message?: string;
-          payload?: { type?: string };
+          payload?: { type?: string; resource_id?: string };
         }[]
       >("/notifications"),
   });
@@ -104,9 +110,34 @@ export function Notifications({
     queryFn: () => api.adminOrders("status=pending_confirmation&page=1"),
     enabled: ordersEnabled,
   });
-  const unread = q.data?.filter((n) => !n.read).length ?? 0;
-  const awaiting = orders.data?.total ?? 0;
-  const count = unread + awaiting;
+  const cakes = useQuery({
+    queryKey: ["notification-cake-requests"],
+    queryFn: () =>
+      api.request<Page<Booking>>(
+        "/admin/bookings?status=submitted&page=1&page_size=100",
+      ),
+    enabled: bookingsEnabled,
+  });
+  const visible = q.data?.filter(
+    (n) => n.payload?.type !== "cake.requested" || bookingsEnabled,
+  );
+  const unread = visible?.filter((n) => !n.read).length ?? 0;
+  const awaiting = ordersEnabled ? (orders.data?.total ?? 0) : 0;
+  const awaitingCakes = bookingsEnabled ? (cakes.data?.total ?? 0) : 0;
+  const pendingCakeIds = new Set(
+    cakes.data?.items.map((booking) => booking.id),
+  );
+  const overlappingCakeAlerts = new Set(
+    visible
+      ?.filter(
+        (n) =>
+          !n.read &&
+          n.payload?.type === "cake.requested" &&
+          pendingCakeIds.has(n.payload?.resource_id ?? ""),
+      )
+      .map((n) => n.payload?.resource_id),
+  ).size;
+  const count = unread + awaiting + awaitingCakes - overlappingCakeAlerts;
   return (
     <div className="notifications">
       <button
@@ -128,6 +159,9 @@ export function Notifications({
           <span>
             {unread} unread
             {awaiting > 0 ? ` · ${awaiting} awaiting confirmation` : ""}
+            {awaitingCakes > 0
+              ? ` · ${awaitingCakes} cake ${awaitingCakes === 1 ? "request" : "requests"} awaiting review`
+              : ""}
           </span>
         </div>
         <div className="notification-list">
@@ -157,6 +191,33 @@ export function Notifications({
               <small>Review orders and confirm availability</small>
             </button>
           )}
+          {bookingsEnabled && cakes.isPending && (
+            <p role="status">Checking custom cake requests…</p>
+          )}
+          {bookingsEnabled && cakes.isError && (
+            <div role="alert">
+              <p>Unable to check custom cake requests.</p>
+              <button className="quiet" onClick={() => void cakes.refetch()}>
+                Retry cake requests
+              </button>
+            </div>
+          )}
+          {awaitingCakes > 0 && (
+            <button
+              className="quiet"
+              data-unread="true"
+              popoverTarget={id}
+              popoverTargetAction="hide"
+              onClick={onBookings}
+            >
+              <strong>
+                {awaitingCakes} custom cake{" "}
+                {awaitingCakes === 1 ? "request awaits" : "requests await"}{" "}
+                review
+              </strong>
+              <small>Review cake details and contact the customer</small>
+            </button>
+          )}
           {q.isPending ? (
             <p role="status">Loading notifications…</p>
           ) : q.isError ? (
@@ -168,8 +229,8 @@ export function Notifications({
             </div>
           ) : null}
           {error && <p role="alert">{error}</p>}
-          {q.data &&
-            [...q.data]
+          {visible &&
+            [...visible]
               .sort((a, b) => Number(a.read) - Number(b.read))
               .slice(0, 8)
               .map((n) => (
@@ -177,15 +238,33 @@ export function Notifications({
                   className="quiet"
                   key={n.id}
                   data-unread={!n.read}
-                  disabled={pending === n.id || n.read}
+                  disabled={
+                    pending === n.id ||
+                    (n.read &&
+                      !(
+                        n.payload?.type === "cake.requested" &&
+                        bookingsEnabled &&
+                        n.payload.resource_id
+                      ))
+                  }
                   onClick={async () => {
                     setPending(n.id);
                     setError("");
                     try {
-                      await api.request(`/notifications/${n.id}/read`, {
-                        method: "PATCH",
-                      });
-                      await q.refetch();
+                      if (!n.read) {
+                        await api.request(`/notifications/${n.id}/read`, {
+                          method: "PATCH",
+                        });
+                        await q.refetch();
+                      }
+                      if (
+                        n.payload?.type === "cake.requested" &&
+                        bookingsEnabled &&
+                        n.payload.resource_id
+                      ) {
+                        document.getElementById(id)?.hidePopover?.();
+                        onBooking(n.payload.resource_id);
+                      }
                     } catch (e) {
                       setError(message(e));
                     } finally {
@@ -195,11 +274,15 @@ export function Notifications({
                 >
                   <span>
                     {n.message ??
-                      (n.payload?.type === "order.created"
-                        ? "New online order received"
-                        : n.payload?.type === "order.status.changed"
-                          ? "Order status updated"
-                          : "Online order update")}
+                      (n.payload?.type === "cake.requested"
+                        ? "New custom cake request received"
+                        : n.payload?.type === "cake.updated"
+                          ? "Custom cake request updated"
+                          : n.payload?.type === "order.created"
+                            ? "New online order received"
+                            : n.payload?.type === "order.status.changed"
+                              ? "Order status updated"
+                              : "Online order update")}
                   </span>
                   <small>
                     {pending === n.id
@@ -210,13 +293,15 @@ export function Notifications({
                   </small>
                 </button>
               ))}
-          {q.data?.length === 0 &&
+          {visible?.length === 0 &&
             (!ordersEnabled || orders.isSuccess) &&
-            awaiting === 0 && (
+            (!bookingsEnabled || cakes.isSuccess) &&
+            awaiting === 0 &&
+            awaitingCakes === 0 && (
               <div className="notification-empty">
                 <Icon name="bell" />
                 <strong>You’re all caught up</strong>
-                <p>New order updates will appear here.</p>
+                <p>Order and custom cake updates will appear here.</p>
               </div>
             )}
         </div>
