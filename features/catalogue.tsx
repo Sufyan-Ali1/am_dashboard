@@ -1,6 +1,6 @@
 "use client";
 import { confirmAction } from "./interactions";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { assetUrl } from "@retail/utils";
@@ -173,6 +173,12 @@ export function Products({
   );
 }
 
+type ProductImageUpload = {
+  file: File;
+  status: "uploading" | "failed";
+  error?: string;
+};
+
 export function ProductForm({
   product: p,
   data,
@@ -197,22 +203,63 @@ export function ProductForm({
     queryKey: ["subcategories"],
     queryFn: api.adminSubcategories,
   });
+  const [imageUpload, setImageUpload] = useState<ProductImageUpload | null>(
+    null,
+  );
+  // Refs guard submissions immediately, including Enter before React rerenders.
+  const uploadRef = useRef<ProductImageUpload | null>(null);
+  const savePending = useRef(false);
+  const uploading = imageUpload?.status === "uploading";
+  function updateUpload(next: ProductImageUpload | null) {
+    uploadRef.current = next;
+    setImageUpload(next);
+  }
+  async function uploadImage(file: File) {
+    if (uploadRef.current?.status === "uploading" || savePending.current)
+      return;
+    setError("");
+    if (file.size > 4 * 1024 * 1024) {
+      updateUpload({
+        file,
+        status: "failed",
+        error: "Image must be 4 MiB or smaller",
+      });
+      return;
+    }
+    updateUpload({ file, status: "uploading" });
+    const body = new FormData();
+    body.set("file", file);
+    try {
+      const result = (await mutate("/media?public=true", "POST", body)) as {
+        url?: string;
+      };
+      if (!result?.url)
+        throw new Error(
+          "The image upload did not return an image. Please retry.",
+        );
+      setImages((current) => [...current, result.url!]);
+      updateUpload(null);
+    } catch (error) {
+      updateUpload({ file, status: "failed", error: message(error) });
+    }
+  }
   const exponent = data.identity.currency_minor_unit_exponent;
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (uploadRef.current || savePending.current) return;
+    savePending.current = true;
     setBusy(true);
+    setError("");
     const f = new FormData(e.currentTarget);
-    if (
-      f.has("archived") &&
-      !p?.archived &&
-      !(await confirmAction(
-        "Archive this product? It will no longer be purchasable online.",
-      ))
-    ) {
-      setBusy(false);
-      return;
-    }
     try {
+      if (
+        f.has("archived") &&
+        !p?.archived &&
+        !(await confirmAction(
+          "Archive this product? It will no longer be purchasable online.",
+        ))
+      )
+        return;
       await mutate(p ? `/products/${p.id}` : "/products", p ? "PUT" : "POST", {
         name: f.get("name"),
         description: f.get("description"),
@@ -230,11 +277,12 @@ export function ProductForm({
     } catch (e) {
       setError(message(e));
     } finally {
+      savePending.current = false;
       setBusy(false);
     }
   }
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} aria-busy={busy || uploading}>
       <label>
         Name
         <input name="name" required maxLength={200} defaultValue={p?.name} />
@@ -322,26 +370,39 @@ export function ProductForm({
         <input
           type="file"
           accept="image/png,image/jpeg,image/webp"
-          onChange={async (e) => {
-            const file = e.target.files?.[0];
-            if (file && file.size > 4 * 1024 * 1024) {
-              setError("Image must be 4 MiB or smaller");
-              return;
-            }
-            if (!file) return;
-            const body = new FormData();
-            body.set("file", file);
-            try {
-              const r = (await mutate("/media?public=true", "POST", body)) as {
-                url: string;
-              };
-              setImages([...images, r.url]);
-            } catch (e) {
-              setError(message(e));
-            }
+          disabled={busy || uploading}
+          onChange={(e) => {
+            const file = e.currentTarget.files?.[0];
+            e.currentTarget.value = "";
+            if (file) void uploadImage(file);
           }}
         />
       </label>
+      {uploading && (
+        <p role="status">
+          Uploading {imageUpload.file.name}… Please wait before saving the
+          product.
+        </p>
+      )}
+      {imageUpload?.status === "failed" && (
+        <div role="alert">
+          <p>Image upload failed: {imageUpload.error}</p>
+          <button
+            type="button"
+            className="quiet"
+            onClick={() => void uploadImage(imageUpload.file)}
+          >
+            Retry image upload
+          </button>
+          <button
+            type="button"
+            className="quiet"
+            onClick={() => updateUpload(null)}
+          >
+            Discard selected image
+          </button>
+        </div>
+      )}
       <div className="image-row">
         {images.map((url, i) => (
           <div key={url}>
@@ -349,7 +410,10 @@ export function ProductForm({
             <button
               type="button"
               className="quiet"
-              onClick={() => setImages(images.filter((_, j) => j !== i))}
+              disabled={busy}
+              onClick={() =>
+                setImages((current) => current.filter((_, j) => j !== i))
+              }
             >
               Remove
             </button>
@@ -357,7 +421,13 @@ export function ProductForm({
         ))}
       </div>
       {error && <p role="alert">{error}</p>}
-      <button disabled={busy}>Save product</button>
+      <button disabled={busy || imageUpload !== null}>
+        {busy
+          ? "Saving product…"
+          : uploading
+            ? "Uploading image…"
+            : "Save product"}
+      </button>
     </form>
   );
 }

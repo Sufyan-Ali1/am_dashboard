@@ -299,6 +299,8 @@ function App({
               ? undefined
               : JSON.stringify(body),
       });
+      // Uploads only stage an image; the product is saved by a separate mutation.
+      if (path.startsWith("/media?")) return r;
       await qc.invalidateQueries({
         predicate: (q) => q.queryKey[0] !== "session",
       });

@@ -2,6 +2,7 @@
 import React from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -13,7 +14,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { BusinessConfig } from "@retail/types";
 import config from "../branding/am-bakers/config.json";
 import { ProductForm, Categories } from "./catalogue";
-import type { Product } from "./common";
+import type { Product, Mutate } from "./common";
 
 beforeEach(() => {
   Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
@@ -240,4 +241,198 @@ it("searches and filters the combined category list", () => {
     target: { value: "bread" },
   });
   expect(screen.getAllByRole("row")).toHaveLength(2);
+});
+
+function uploadForm(mutate: Mutate, images: string[] = []) {
+  const done = vi.fn();
+  const view = show(
+    <ProductForm
+      product={{ ...product, images }}
+      data={
+        {
+          ...config,
+          version: 1,
+          features: { ...config.features, guest_checkout: true },
+        } as BusinessConfig
+      }
+      mutate={mutate}
+      done={done}
+    />,
+  );
+  return { ...view, done, form: view.container.querySelector("form")! };
+}
+function selectProductImage() {
+  fireEvent.change(screen.getByLabelText("Product image"), {
+    target: {
+      files: [new File(["image bytes"], "cake.png", { type: "image/png" })],
+    },
+  });
+}
+it("blocks immediate submission until upload completes and preserves image edits made during the upload", async () => {
+  let uploaded!: (value: { url: string }) => void;
+  const mutate = vi.fn().mockImplementation((path: string) =>
+    path.startsWith("/media")
+      ? new Promise((resolve) => {
+          uploaded = resolve;
+        })
+      : Promise.resolve({}),
+  );
+  const { form, done } = uploadForm(mutate, ["/old.jpg", "/keep.jpg"]);
+  selectProductImage();
+  expect(
+    (
+      screen.getByRole("button", {
+        name: "Uploading image…",
+      }) as HTMLButtonElement
+    ).disabled,
+  ).toBe(true);
+  expect(
+    (screen.getByLabelText("Product image") as HTMLInputElement).disabled,
+  ).toBe(true);
+  expect(screen.getByRole("status").textContent).toContain(
+    "Uploading cake.png",
+  );
+  fireEvent.submit(form);
+  expect(mutate).toHaveBeenCalledTimes(1);
+  expect(done).not.toHaveBeenCalled();
+  fireEvent.click(screen.getAllByRole("button", { name: "Remove" })[0]!);
+  await act(async () => {
+    uploaded({ url: "/api/v1/media/new-image" });
+  });
+  expect(
+    (screen.getByRole("button", { name: "Save product" }) as HTMLButtonElement)
+      .disabled,
+  ).toBe(false);
+  fireEvent.click(screen.getByRole("button", { name: "Save product" }));
+  await waitFor(() =>
+    expect(mutate).toHaveBeenCalledWith(
+      "/products/product",
+      "PUT",
+      expect.objectContaining({
+        images: ["/keep.jpg", "/api/v1/media/new-image"],
+      }),
+    ),
+  );
+  expect(done).toHaveBeenCalledOnce();
+});
+it("keeps Save blocked on upload failure and lets the same file be retried without losing the form", async () => {
+  const mutate = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("Image storage unavailable"))
+    .mockResolvedValueOnce({ url: "/api/v1/media/retry-image" })
+    .mockResolvedValue({});
+  const { form } = uploadForm(mutate);
+  fireEvent.change(screen.getByLabelText("Name"), {
+    target: { value: "Chocolate celebration cake" },
+  });
+  selectProductImage();
+  await screen.findByText(/Image upload failed: Image storage unavailable/);
+  expect(
+    (screen.getByRole("button", { name: "Save product" }) as HTMLButtonElement)
+      .disabled,
+  ).toBe(true);
+  fireEvent.submit(form);
+  expect(mutate).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole("button", { name: "Retry image upload" }));
+  await waitFor(() =>
+    expect(
+      (
+        screen.getByRole("button", {
+          name: "Save product",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(false),
+  );
+  expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe(
+    "Chocolate celebration cake",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Save product" }));
+  await waitFor(() =>
+    expect(mutate).toHaveBeenCalledWith(
+      "/products/product",
+      "PUT",
+      expect.objectContaining({
+        name: "Chocolate celebration cake",
+        images: ["/api/v1/media/retry-image"],
+      }),
+    ),
+  );
+});
+it("requires explicit discard before saving without a failed selected image", async () => {
+  const mutate = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("Upload failed"))
+    .mockResolvedValue({});
+  uploadForm(mutate, ["/existing.jpg"]);
+  selectProductImage();
+  await screen.findByText(/Image upload failed: Upload failed/);
+  expect(
+    (screen.getByRole("button", { name: "Save product" }) as HTMLButtonElement)
+      .disabled,
+  ).toBe(true);
+  fireEvent.click(
+    screen.getByRole("button", { name: "Discard selected image" }),
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Save product" }));
+  await waitFor(() =>
+    expect(mutate).toHaveBeenCalledWith(
+      "/products/product",
+      "PUT",
+      expect.objectContaining({ images: ["/existing.jpg"] }),
+    ),
+  );
+});
+it("prevents duplicate saves and starting another upload while the product is saving", async () => {
+  let saved!: (value: unknown) => void;
+  const mutate = vi.fn().mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        saved = resolve;
+      }),
+  );
+  const { form, done } = uploadForm(mutate);
+  fireEvent.submit(form);
+  expect(
+    (
+      screen.getByRole("button", {
+        name: "Saving product…",
+      }) as HTMLButtonElement
+    ).disabled,
+  ).toBe(true);
+  expect(
+    (screen.getByLabelText("Product image") as HTMLInputElement).disabled,
+  ).toBe(true);
+  fireEvent.submit(form);
+  selectProductImage();
+  expect(mutate).toHaveBeenCalledTimes(1);
+  await act(async () => {
+    saved({});
+  });
+  expect(done).toHaveBeenCalledOnce();
+});
+it("blocks saving an oversized selected image until it is discarded", async () => {
+  const mutate = vi.fn();
+  uploadForm(mutate);
+  fireEvent.change(screen.getByLabelText("Product image"), {
+    target: {
+      files: [
+        new File([new Uint8Array(4 * 1024 * 1024 + 1)], "large.png", {
+          type: "image/png",
+        }),
+      ],
+    },
+  });
+  await screen.findByText(/Image must be 4 MiB or smaller/);
+  expect(mutate).not.toHaveBeenCalled();
+  expect(
+    (screen.getByRole("button", { name: "Save product" }) as HTMLButtonElement)
+      .disabled,
+  ).toBe(true);
+  fireEvent.click(
+    screen.getByRole("button", { name: "Discard selected image" }),
+  );
+  expect(
+    (screen.getByRole("button", { name: "Save product" }) as HTMLButtonElement)
+      .disabled,
+  ).toBe(false);
 });
